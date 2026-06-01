@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+qwen3vl-openscad-lora
+qwen3vl-openscad-lora_1
+bitsandbytes
+thingiverse_images

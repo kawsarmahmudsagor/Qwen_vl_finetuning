@@ -1,0 +1,24 @@
+Alucard
+(venv) xr23@coderxtryon:~/Projects/Qwen_vl_finetuning$ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+(venv) xr23@coderxtryon:~/Projects/Qwen_vl_finetuning$ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python finetune_qwen3vl_openscad.py --mode train
+
+## inference:
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python finetune_qwen3vl_openscad.py --mode inference \
+  --image /home/xr23/Projects/Qwen_vl_finetuning/images/input/ring1.avif \
+  --prompt "Design a parametric box with a lid" \
+  --adapter ./qwen3vl-openscad-lora
+
+
+rsync -avz /mnt/c/Users/BS23-DESKTOP-00038/Pictures/images/ xr23@10.112.145.130:/home/xr23/Projects/Qwen_vl_finetuning/images/input
+
+## REDCATHODE
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+# Step 0 — run once, downloads all thumbnails to ./thingiverse_images/
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python finetune_qwen3vl_openscad.py --mode download
+
+# Step 1 — training
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python finetune_qwen3vl_openscad.py --mode train
+
+# Step 2 — inference
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python finetune_qwen3vl_openscad.py --mode inference --image ./images/input/part.png
